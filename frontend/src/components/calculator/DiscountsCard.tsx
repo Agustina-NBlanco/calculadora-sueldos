@@ -1,42 +1,70 @@
-"use client";
+"use client"
 
-import { Plus, Trash2, Percent, DollarSign } from "lucide-react";
-import { useState } from "react";
-import Card from "@/components/ui/Card";
-import CardHeader from "@/components/ui/CardHeader";
-import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
-import Select from "@/components/ui/Select";
+import { Plus, Trash2, Percent, DollarSign } from "lucide-react"
+import Card from "@/components/ui/Card"
+import CardHeader from "@/components/ui/CardHeader"
+import Button from "@/components/ui/Button"
+import Input from "@/components/ui/Input"
+import Select from "@/components/ui/Select"
+import { Discount } from "@/types/calculator"
 
-type DiscountType = "percentage" | "fixed_amount";
 
-interface Discount {
-    id: number;
-    name: string;
-    type: DiscountType;
-    value: string;
-}
+type EditableDiscountField = "name" | "value" | "type";
 
 interface DiscountItemProps {
     discount: Discount;
-    onRemove: (id: number) => void;
-    onUpdate: (id: number, field: keyof Discount, value: string) => void;
+    onRemove: (id: string) => void;
+    onUpdate: (id: string, field: EditableDiscountField, value: string) => void;
+}
+
+interface DiscountsCardProps {
+    discounts: Discount[];
+    onAddDiscount: () => void;
+    onRemoveDiscount: (id: string) => void;
+    onUpdateDiscount: (id: string, field: EditableDiscountField, value: string) => void;
 }
 
 function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
+
+    const normalizedValue = discount.value.replace(",", ".")
+    const numericValue = Number(normalizedValue)
+
+    const hasEmptyName = discount.name.trim() === ""
+    const hasEmptyValue = normalizedValue.trim() === ""
+    const hasInvalidValue = !hasEmptyValue && (!Number.isFinite(numericValue) || numericValue < 0 ||
+        (discount.type === "percentage" && numericValue > 100))
+
+    let validationMessage = ""
+
+    if (hasEmptyName) {
+        validationMessage = "Ingresá un nombre para el descuento."
+    } else if (hasEmptyValue) {
+        validationMessage = "Ingresá el valor del descuento."
+    } else if (hasInvalidValue) {
+        validationMessage =
+            discount.type === "percentage"
+                ? "Ingresá un porcentaje entre 0 y 100."
+                : "Ingresá un importe válido."
+    }
+
+
     return (
         <div className="rounded-lg border border-white/10 bg-[#080d18] p-3">
             <div className="mb-3 flex items-center justify-between gap-2">
-                <Input type="text" value={discount.name} onChange={(event) =>
-                    onUpdate(
-                        discount.id,
-                        "name",
-                        event.target.value
-                    )
-                }
+                <Input
+                    type="text"
+                    value={discount.name}
+                    onChange={(event) =>
+                        onUpdate(
+                            discount.id,
+                            "name",
+                            event.target.value
+                        )
+                    }
                     className="min-w-0 flex-1 border-transparent bg-transparent px-0 py-1 font-medium focus:border-transparent"
                     placeholder="Nombre del descuento"
                     aria-label="Nombre del descuento"
+                    aria-invalid={hasEmptyName}
                 />
 
                 <Button
@@ -60,13 +88,19 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
                         />
                     )}
 
-                    <Input type="text" inputMode="decimal" value={discount.value} onChange={(event) =>
-                        onUpdate(
-                            discount.id,
-                            "value",
-                            event.target.value
-                        )
-                    }
+                    <Input
+                        type="text"
+                        inputMode="decimal"
+                        value={discount.value}
+                        onChange={(event) => {
+                            const value = event.target.value.replace(",", ".")
+
+                            if (!/^\d*\.?\d*$/.test(value)) {
+                                return
+                            }
+
+                            onUpdate(discount.id, "value", value)
+                        }}
                         className={
                             discount.type === "fixed_amount"
                                 ? "w-full pl-8 pr-3"
@@ -74,6 +108,7 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
                         }
                         placeholder="0"
                         aria-label={`Valor de ${discount.name}`}
+                        aria-invalid={hasEmptyValue || hasInvalidValue}
                     />
 
                     {discount.type === "percentage" && (
@@ -85,13 +120,11 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
                     )}
                 </div>
 
-                <Select value={discount.type} onChange={(event) =>
-                    onUpdate(
-                        discount.id,
-                        "type",
-                        event.target.value
-                    )
-                }
+                <Select value={discount.type} onChange={(event) => onUpdate(
+                    discount.id,
+                    "type",
+                    event.target.value
+                )}
                     className="w-full px-2"
                     aria-label={`Tipo de ${discount.name}`}
                 >
@@ -99,51 +132,41 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
                     <option value="fixed_amount">$</option>
                 </Select>
             </div>
+
+            {validationMessage && (
+                <p className="mt-2 text-sm leading-5 text-amber-300" role="status">
+                    {validationMessage}
+                </p>
+            )}
         </div>
-    );
+    )
 }
 
-export default function DiscountsCard() {
-    const [discounts, setDiscounts] = useState<Discount[]>([]);
-
-    const addDiscount = () => {
-        setDiscounts((current) => [
-            ...current,
-            {
-                id: Date.now(),
-                name: `Descuento ${current.length + 1}`,
-                type: "percentage",
-                value: "",
-            },
-        ]);
-    };
-
-    const removeDiscount = (id: number) => {
-        setDiscounts((current) => current.filter((discount) => discount.id !== id));
-    };
-
-    const updateDiscount = (id: number, field: keyof Discount, value: string) => {
-        setDiscounts((current) =>
-            current.map((discount) =>
-                discount.id === id
-                    ? { ...discount, [field]: value }
-                    : discount
-            )
-        );
-    };
+export default function DiscountsCard({
+    discounts,
+    onAddDiscount,
+    onRemoveDiscount,
+    onUpdateDiscount,
+}: DiscountsCardProps) {
+    const hasManyDiscounts = discounts.length > 2;
 
     return (
-        <Card className="flex flex-col xl:h-[390px]">
+        <Card className={`flex flex-col ${hasManyDiscounts ? "h-[430px] xl:h-[390px]" : "h-auto"}`}>
             <CardHeader
                 icon={<Percent size={19} />}
                 title="Descuentos"
                 description="Agregá los descuentos que se aplicarán al total."
             />
 
-            <div className="min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-gutter:stable]">
+            <div
+                className={`min-h-0 pr-1 ${hasManyDiscounts
+                        ? "flex-1 overflow-y-auto [scrollbar-gutter:stable]"
+                        : "overflow-visible"
+                    }`}
+            >
                 {discounts.length === 0 ? (
                     <div className="rounded-lg border border-dashed border-white/10 px-4 py-6 text-center">
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-sm text-zinc-300">
                             Todavía no agregaste ningún descuento.
                         </p>
                     </div>
@@ -153,8 +176,8 @@ export default function DiscountsCard() {
                             <DiscountItem
                                 key={discount.id}
                                 discount={discount}
-                                onRemove={removeDiscount}
-                                onUpdate={updateDiscount}
+                                onRemove={onRemoveDiscount}
+                                onUpdate={onUpdateDiscount}
                             />
                         ))}
                     </div>
@@ -164,12 +187,12 @@ export default function DiscountsCard() {
             <Button
                 type="button"
                 variant="ghost"
-                onClick={addDiscount}
-                className="mt-4 flex shrink-0 items-center gap-2 px-0 text-violet-400 hover:bg-transparent hover:text-violet-300"
+                onClick={onAddDiscount}
+                className="mt-4 flex shrink-0 items-center gap-2 px-0 text-sm font-semibold text-violet-300 hover:bg-transparent hover:text-violet-200"
             >
                 <Plus size={17} />
                 Agregar descuento
             </Button>
         </Card>
-    );
+    )
 }

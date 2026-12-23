@@ -1,13 +1,8 @@
-import { ReactNode } from "react";
+import type { HTMLAttributes } from "react";
 
-interface CardProps {
-    children: ReactNode;
-    className?: string;
-}
-
-export default function Card({ children, className = "", }: CardProps) {
+export default function Card({ children, className = "", ...props }: HTMLAttributes<HTMLElement>) {
     return (
-        <section className={`rounded-2xl border border-white/10 bg-[#0d1422] p-5 ${className}`}>
+        <section {...props} className={`rounded-2xl border border-white/10 bg-[#0d1422] p-5 ${className}`}>
             {children}
         </section>
     );

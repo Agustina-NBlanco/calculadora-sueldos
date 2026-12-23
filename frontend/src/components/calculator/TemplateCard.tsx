@@ -1,8 +1,36 @@
-import { FileText } from "lucide-react";
-import Card from "../ui/Card";
-import CardHeader from "../ui/CardHeader";
+"use client"
 
-export default function TemplateCard() {
+import { useState } from "react"
+import type { ChangeEvent } from "react"
+import { FileText } from "lucide-react"
+import type { SalaryTemplate } from "@/features/templates/types/template"
+import Card from "../ui/Card"
+import CardHeader from "../ui/CardHeader"
+import Select from "../ui/Select"
+
+
+interface TemplateCardProps {
+    templates: SalaryTemplate[]
+    onSelect: (template: SalaryTemplate) => void
+}
+
+export default function TemplateCard({ templates, onSelect, }: TemplateCardProps) {
+    const [selectedTemplateId, setSelectedTemplateId] = useState("")
+
+    const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+        const templateId = event.target.value
+
+        setSelectedTemplateId(templateId)
+
+        const selectedTemplate = templates.find(
+            (template) => template.id === templateId
+        )
+
+        if (selectedTemplate) {
+            onSelect(selectedTemplate)
+        }
+    }
+
     return (
         <Card>
             <CardHeader
@@ -16,25 +44,26 @@ export default function TemplateCard() {
                     Plantilla
                 </label>
 
-                <select
+                <Select
                     id="template"
-                    defaultValue=""
-                    className="w-full rounded-lg border border-white/10 bg-[#080d18] px-3 py-2.5 text-sm text-white outline-none transition focus:border-violet-500"
+                    value={selectedTemplateId}
+                    onChange={handleChange}
+                    className="w-full"
                 >
-                    <option value="">
-                        Seleccionar plantilla
-                    </option>
+                    <option value="">Seleccionar plantilla</option>
 
-                    <option value="default">
-                        Plantilla actualizada
-                    </option>
-                </select>
+                    {templates.map((template) => (
+                        <option key={template.id} value={template.id}>
+                            {template.name}
+                        </option>
+                    ))}
+                </Select>
 
-                <p className="mt-3 text-xs leading-5 text-zinc-500">
+                <p className="mt-3 text-sm leading-6 text-zinc-400">
                     Podés usar una plantilla guardada o configurar las tarifas
                     manualmente para este cálculo.
                 </p>
             </div>
         </Card>
-    );
+    )
 }

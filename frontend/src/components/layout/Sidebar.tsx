@@ -1,109 +1,108 @@
-"use client"
 
-import { Calculator, CircleHelp, ClipboardList, FileText, LogOut, Plus, Settings } from "lucide-react";
-import Link from "next/link";
+"use client";
+
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-
-
-const navigationItems = [
-    {
-        label: "Nuevo cálculo",
-        href: "/calculator",
-        icon: Plus,
-    },
-    {
-        label: "Mis cálculos",
-        href: "/calculations",
-        icon: ClipboardList,
-    },
-    {
-        label: "Plantillas",
-        href: "/templates",
-        icon: FileText,
-    },
-    {
-        label: "Configuración",
-        href: "/settings",
-        icon: Settings,
-    },
-    {
-        label: "Acerca de",
-        href: "/about",
-        icon: CircleHelp,
-    },
-];
+import { useEffect, useState } from "react";
+import Brand from "./sidebar/Brand";
+import Navigation from "./sidebar/Navigation";
+import UserMenu from "./sidebar/UserMenu";
 
 export default function Sidebar() {
-    const pathname = usePathname()
+    const pathname = usePathname();
+
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    const closeMobileMenu = () => {
+        setIsMobileMenuOpen(false);
+    };
+
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                closeMobileMenu();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isMobileMenuOpen]);
+
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [isMobileMenuOpen]);
 
     return (
-        <aside className="flex h-screen w-64 flex-col border-r border-white/10 bg-[#0b1120]">
-            <div className="flex h-24 items-center border-b border-white/10 px-6">
-                <Link href="/calculator" className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600">
-                        <Calculator size={22} />
-                    </div>
-
-                    <div>
-                        <h1 className="text-lg font-semibold text-white">
-                            CalculaTuSueldo
-                        </h1>
-
-                        <p className="text-xs text-zinc-400">
-                            Tu trabajo, tu cálculo.
-                        </p>
-                    </div>
-                </Link>
-            </div>
-
-            <nav className="flex flex-1 flex-col gap-2 p-4">
-                {navigationItems.map((item) => {
-                    const Icon = item.icon;
-
-                    const isActive = pathname === item.href;
-
-                    return (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${isActive
-                                ? "bg-violet-600 text-white"
-                                : "text-zinc-400 hover:bg-white/5 hover:text-white"
-                                }`}
-                        >
-                            <Icon size={19} />
-
-                            <span>{item.label}</span>
-                        </Link>
-                    );
-                })}
-            </nav>
-
-            <div className="border-t border-white/10 p-4">
-                <div className="mb-4 flex items-center gap-3 px-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-600 font-semibold">
-                        A
-                    </div>
-
-                    <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">
-                            Usuario
-                        </p>
-
-                        <p className="truncate text-xs text-zinc-500">
-                            usuario@email.com
-                        </p>
-                    </div>
+        <>
+            {/* Sidebar desktop */}
+            <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-64 flex-col border-r border-white/10 bg-[#0b1120] lg:flex">
+                <div className="flex h-24 items-center border-b border-white/10 px-6">
+                    <Brand />
                 </div>
+
+                <Navigation pathname={pathname} />
+
+                <UserMenu />
+            </aside>
+
+            {/* Header mobile y tablet */}
+            <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-white/10 bg-[#0b1120] px-4 lg:hidden">
+                <Brand />
 
                 <button
                     type="button"
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white"
+                    onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                    aria-label={
+                        isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"
+                    }
+                    aria-expanded={isMobileMenuOpen}
+                    aria-controls="mobile-navigation"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-zinc-300 transition hover:bg-white/5 hover:text-white"
                 >
-                    <LogOut size={18} />
-                    <span>Cerrar sesión</span>
+                    {isMobileMenuOpen ? (
+                        <X size={23} />
+                    ) : (
+                        <Menu size={23} />
+                    )}
                 </button>
-            </div>
-        </aside>
+            </header>
+
+            {/* Drawer mobile y tablet */}
+            {isMobileMenuOpen && (
+                <>
+                    <button
+                        type="button"
+                        aria-label="Cerrar menú"
+                        onClick={closeMobileMenu}
+                        className="fixed inset-x-0 bottom-0 top-16 z-40 bg-black/60 lg:hidden"
+                    />
+
+                    <aside
+                        id="mobile-navigation"
+                        className="fixed bottom-0 left-0 top-16 z-50 flex w-[min(18rem,85vw)] flex-col overflow-y-auto overscroll-contain border-r border-white/10 bg-[#0b1120] shadow-2xl lg:hidden"
+                    >
+                        <Navigation
+                            pathname={pathname}
+                            onNavigate={closeMobileMenu}
+                        />
+
+                        <UserMenu onNavigate={closeMobileMenu} />
+                    </aside>
+                </>
+            )}
+        </>
     );
 }

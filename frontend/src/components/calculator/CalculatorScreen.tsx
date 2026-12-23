@@ -1,121 +1,130 @@
 "use client";
 
-import { useState } from "react"
-import { MONTH_NAMES } from "@/constants/calendar"
 import CalendarCard from "./calendar/CalendarCard"
 import DiscountsCard from "./DiscountsCard"
 import RatesCard from "./RatesCard"
 import TemplateCard from "./TemplateCard"
 import WorkConfigCard from "./WorkConfigCard"
-import MoneySummary from "./MoneySummary";
-import HoursSummary from "./HoursSummary";
+import MoneySummary from "./MoneySummary"
+import HoursSummary from "./HoursSummary"
+import useCalculator from "@/features/calculator/hooks/useCalculator";
+import CalculatorHeader from "./CalculatorHeader";
+import useTemplates from "@/features/templates/hooks/useTemplates"
+import type { SalaryTemplate } from "@/features/templates/types/template"
 
 export default function CalculatorScreen() {
-    const [period, setPeriod] = useState({ month: 8, year: 2026, })
-    const [dailyHours, setDailyHours] = useState("8")
+    const {
+        period,
+        dailyHours,
+        currency,
+        discounts,
+        workDays,
+        rates,
+        holidaySundayRule,
+        salarySummary,
+        discountSummary,
+        missingRates,
+        setDailyHours,
+        setCurrency,
+        setWorkDays,
+        setRates,
+        setHolidaySundayRule,
+        addDiscount,
+        removeDiscount,
+        updateDiscount,
+        goToPreviousMonth,
+        goToNextMonth,
+    } = useCalculator()
 
-    const goToPreviousMonth = () => {
-        setPeriod((current) => {
-            if (current.month === 0) {
-                return {
-                    month: 11,
-                    year: current.year - 1
-                }
-            }
+    const { templates } = useTemplates()
 
-            return {
-                ...current,
-                month: current.month - 1
-            }
-        })
-    }
-
-    const goToNextMonth = () => {
-        setPeriod((current) => {
-            if (current.month === 11) {
-                return {
-                    month: 0,
-                    year: current.year + 1
-                }
-            }
-
-            return {
-                ...current,
-                month: current.month + 1
-            }
-        })
+    const handleTemplateSelect = (template: SalaryTemplate) => {
+        setDailyHours(template.dailyHours)
+        setCurrency(template.currency)
+        setRates({ ...template.rates })
+        setHolidaySundayRule(template.holidaySundayRule)
     }
 
     return (
         <div className="min-h-screen p-6 lg:p-8">
             <div className="mx-auto max-w-[1600px]">
-                <header className="mb-6 flex items-start justify-between gap-6">
-                    <div>
-                        <h1 className="text-3xl font-semibold tracking-tight">
-                            Nueva calculadora
-                        </h1>
+                <CalculatorHeader
+                    month={period.month}
+                    year={period.year}
+                    onPreviousMonth={goToPreviousMonth}
+                    onNextMonth={goToNextMonth}
+                />
+                <section className="grid gap-4 xl:grid-cols-[1fr_2fr_1fr]">
+                    <TemplateCard
+                        templates={templates}
+                        onSelect={handleTemplateSelect}
+                    />
 
-                        <p className="mt-2 text-sm text-zinc-400">
-                            Completá los datos, registrá tus horas y obtené tu
-                            sueldo mensual.
+                    <RatesCard
+                        rates={rates}
+                        currency={currency}
+                        onRatesChange={setRates}
+                    />
+
+                    <WorkConfigCard
+                        dailyHours={dailyHours}
+                        onDailyHoursChange={setDailyHours}
+                        currency={currency}
+                        onCurrencyChange={setCurrency}
+                        holidaySundayRule={holidaySundayRule}
+                        onHolidaySundayRuleChange={setHolidaySundayRule}
+                    />
+                </section>
+
+                {missingRates.length > 0 && (
+                    <div
+                        role="status"
+                        className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3"
+                    >
+                        <p className="text-sm font-medium text-amber-300">
+                            Faltan tarifas para completar el cálculo
+                        </p>
+
+                        <p className="mt-1 text-xs text-zinc-400">
+                            Completá las siguientes tarifas:{" "}
+                            {missingRates.join(", ")}. El importe mostrado
+                            será parcial hasta que las completes.
                         </p>
                     </div>
+                )}
 
-                    <div className="flex items-center gap-2">
-                        <div className="rounded-lg border border-white/10 bg-[#0d1422] px-4 py-2.5">
-                            <p className="text-xs text-zinc-500">
-                                Período
-                            </p>
+                <section className="mt-4 grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
+                    <div className="flex min-w-0 flex-col gap-4">
+                        <CalendarCard
+                            period={period}
+                            dailyHours={dailyHours}
+                            workDays={workDays}
+                            onWorkDaysChange={setWorkDays}
+                        />
 
-                            <p className="text-sm font-medium text-white">
-                                {MONTH_NAMES[period.month]} {period.year}
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={goToPreviousMonth}
-                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0d1422] text-zinc-400 transition hover:border-violet-500/50 hover:text-white"
-                            aria-label="Mes anterior"
-                        >
-                            ←
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={goToNextMonth}
-                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0d1422] text-zinc-400 transition hover:border-violet-500/50 hover:text-white"
-                            aria-label="Mes siguiente"
-                        >
-                            →
-                        </button>
-
-                        <button
-                            type="button"
-                            className="rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500"
-                        >
-                            Guardar cálculo
-                        </button>
+                        <HoursSummary
+                            workDays={workDays}
+                            period={period}
+                        />
                     </div>
-                </header>
 
-                <section className="grid gap-4 xl:grid-cols-[1fr_2fr_1fr]">
-                    <TemplateCard />
-                    <RatesCard />
-                    <WorkConfigCard dailyHours={dailyHours} onDailyHoursChange={setDailyHours} />
-                </section>
+                    <div className="flex min-w-0 flex-col gap-4">
+                        <DiscountsCard
+                            discounts={discounts}
+                            onAddDiscount={addDiscount}
+                            onRemoveDiscount={removeDiscount}
+                            onUpdateDiscount={updateDiscount}
+                        />
 
-                <section className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
-                    <CalendarCard period={period} dailyHours={dailyHours} />
-
-                    <div className="flex flex-col gap-4">
-                        <DiscountsCard />
-                        <MoneySummary />
+                        <MoneySummary
+                            salary={salarySummary}
+                            discountSummary={discountSummary}
+                            missingRates={missingRates}
+                            currency={currency}
+                        />
                     </div>
                 </section>
-
-                <HoursSummary />
             </div>
         </div>
-    )
+    );
 }

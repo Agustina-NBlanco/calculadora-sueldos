@@ -1,4 +1,4 @@
-import { CalendarDay, CalendarWeek } from "@/types/calculator";
+import type { CalendarDay, CalendarWeek } from "@/types/calculator";
 
 export const getCalendarWeeks = (month: number, year: number): CalendarWeek[] => {
     const firstDayOfMonth = new Date(year, month, 1)
