@@ -1,90 +1,72 @@
+
 import { CircleDollarSign } from "lucide-react";
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
+import DiscountsBreakdown from "@/components/calculator/money-summary/DiscountsBreakdown";
+import FinalAmount from "@/components/calculator/money-summary/FinalAmount";
+import type { DiscountSummaryResult, SalarySummaryResult } from "@/utils/calculation";
+import type { CurrencyCode } from "@/types/calculator";
+import SalaryBreakdown from "./money-summary/SalaryBreakdown";
 
-export default function MoneySummary() {
+
+
+interface MoneySummaryProps {
+    salary: SalarySummaryResult;
+    discountSummary: DiscountSummaryResult;
+    missingRates: string[];
+    currency: CurrencyCode;
+}
+
+export default function MoneySummary({
+    salary,
+    discountSummary,
+    missingRates,
+    currency,
+}: MoneySummaryProps) {
+    const hasMissingRates = missingRates.length > 0;
+
     return (
-        <Card className="min-h-[300px]">
+        <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <CardHeader
                 icon={<CircleDollarSign size={19} />}
                 title="Resumen"
                 description="Detalle del cálculo y total a cobrar."
             />
 
-            <div className="space-y-4">
-                <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs text-zinc-400">
-                            Horas normales
-                        </span>
-
-                        <span className="text-sm font-medium text-white">
-                            $0,00
-                        </span>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs text-zinc-400">
-                            Horas domingo
-                        </span>
-
-                        <span className="text-sm font-medium text-white">
-                            $0,00
-                        </span>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs text-zinc-400">
-                            Horas feriado
-                        </span>
-
-                        <span className="text-sm font-medium text-white">
-                            $0,00
-                        </span>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/10 pt-4">
-                    <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs font-medium text-zinc-400">
-                            Total bruto
-                        </span>
-
-                        <span className="text-sm font-semibold text-white">
-                            $0,00
-                        </span>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/10 pt-4">
-                    <p className="mb-3 text-xs font-medium text-zinc-400">
-                        Descuentos
+            {hasMissingRates && (
+                <div
+                    role="status"
+                    className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3"
+                >
+                    <p className="text-sm font-semibold text-amber-300">
+                        Resultado parcial
                     </p>
 
-                    <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-4">
-                            <span className="text-xs text-zinc-500">
-                                Sin descuentos
-                            </span>
-
-                            <span className="text-xs text-zinc-500">
-                                $0,00
-                            </span>
-                        </div>
-                    </div>
+                    <p className="mt-1 text-sm leading-6 text-zinc-300">
+                        Faltan las tarifas de {missingRates.join(", ")}.
+                        El total a cobrar todavía no es definitivo.
+                    </p>
                 </div>
+            )}
 
-                <div className="border-t border-white/10 pt-4">
-                    <div className="flex items-center justify-between gap-4">
-                        <span className="text-sm font-semibold text-white">
-                            Total a cobrar
-                        </span>
+            <div className="flex min-h-0 flex-1 flex-col">
+                <SalaryBreakdown
+                    salary={salary}
+                    missingRates={missingRates}
+                    currency={currency}
+                />
 
-                        <span className="text-lg font-semibold text-violet-400">
-                            $0,00
-                        </span>
-                    </div>
-                </div>
+                <DiscountsBreakdown
+                    discountSummary={discountSummary}
+                    hasMissingRates={hasMissingRates}
+                    currency={currency}
+                />
+
+                <FinalAmount
+                    amountCents={discountSummary.finalAmountCents}
+                    currency={currency}
+                    isPartial={hasMissingRates}
+                />
             </div>
         </Card>
     );

@@ -1,9 +1,51 @@
+"use client";
+
 import { Clock3 } from "lucide-react";
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
-import Input from "@/components/ui/Input";
+import RateField from "@/components/calculator/rates/RateField";
+import type { CurrencyCode, HourlyRates } from "@/types/calculator";
 
-export default function RatesCard() {
+interface RatesCardProps {
+    rates: HourlyRates;
+    currency: CurrencyCode;
+    onRatesChange: (rates: HourlyRates) => void;
+}
+
+export default function RatesCard({
+    rates,
+    currency,
+    onRatesChange,
+}: RatesCardProps) {
+    const updateRate = (field: keyof HourlyRates, value: string) => {
+        const normalizedValue = value.replace(",", ".");
+
+        if (normalizedValue === "") {
+            onRatesChange({
+                ...rates,
+                [field]: "",
+            });
+            return;
+        }
+
+        if (!/^\d*\.?\d*$/.test(normalizedValue)) {
+            return;
+        }
+
+        onRatesChange({
+            ...rates,
+            [field]: normalizedValue,
+        });
+    };
+
+    const currencySymbol: Record<CurrencyCode, string> = {
+        ARS: "$",
+        USD: "US$",
+        EUR: "€",
+    };
+
+    const currencyPadding = currency === "USD" ? "pl-11" : "pl-8";
+
     return (
         <Card>
             <CardHeader
@@ -13,65 +55,32 @@ export default function RatesCard() {
             />
 
             <div className="space-y-4">
-                <div>
-                    <label htmlFor="normalRate" className="mb-2 block text-xs font-medium text-zinc-400">
-                        Hora normal
-                    </label>
+                <RateField
+                    id="normalRate"
+                    label="Hora normal"
+                    value={rates.normal}
+                    currencySymbol={currencySymbol[currency]}
+                    currencyPadding={currencyPadding}
+                    onChange={(value) => updateRate("normal", value)}
+                />
 
-                    <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-zinc-500">
-                            $
-                        </span>
+                <RateField
+                    id="sundayRate"
+                    label="Hora domingo"
+                    value={rates.sunday}
+                    currencySymbol={currencySymbol[currency]}
+                    currencyPadding={currencyPadding}
+                    onChange={(value) => updateRate("sunday", value)}
+                />
 
-                        <Input
-                            id="normalRate"
-                            type="number"
-                            min={0}
-                            placeholder="0"
-                            className="w-full pl-8"
-                        />
-                    </div>
-                </div>
-
-                <div>
-                    <div className="mb-2 flex items-center justify-between">
-                        <label htmlFor="sundayRate" className="text-xs font-medium text-zinc-400">
-                            Hora domingo
-                        </label>
-
-                        <span className="rounded-md bg-violet-500/10 px-2 py-1 text-[11px] font-medium text-violet-400">
-                            +40%
-                        </span>
-                    </div>
-
-                    <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-zinc-500">
-                            $
-                        </span>
-
-                        <Input id="sundayRate" type="number" min={0} placeholder="0" className="w-full pl-8" />
-                    </div>
-                </div>
-
-                <div>
-                    <div className="mb-2 flex items-center justify-between">
-                        <label htmlFor="holidayRate" className="text-xs font-medium text-zinc-400">
-                            Hora feriado
-                        </label>
-
-                        <span className="rounded-md bg-violet-500/10 px-2 py-1 text-[11px] font-medium text-violet-400">
-                            +60%
-                        </span>
-                    </div>
-
-                    <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-zinc-500">
-                            $
-                        </span>
-
-                        <Input id="holidayRate" type="number" min={0} placeholder="0" className="w-full pl-8" />
-                    </div>
-                </div>
+                <RateField
+                    id="holidayRate"
+                    label="Hora feriado"
+                    value={rates.holiday}
+                    currencySymbol={currencySymbol[currency]}
+                    currencyPadding={currencyPadding}
+                    onChange={(value) => updateRate("holiday", value)}
+                />
             </div>
         </Card>
     );
