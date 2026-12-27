@@ -1,177 +1,96 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
+import PasswordField from "@/components/auth/fields/PasswordField";
 import useRegisterForm from "@/features/auth/hooks/useRegisterForm";
+import FormField from "@/components/auth/fields/FormField";
 
 export default function RegisterForm() {
-    const { values, errors, submitted, passwordRequirements, handleChange, handleSubmit } = useRegisterForm();
-
-    const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const { values, errors, submitted, passwordRequirements, handleChange, handleSubmit, } = useRegisterForm();
 
     return (
         <form className="space-y-5" onSubmit={handleSubmit} autoComplete="off" noValidate>
-            <div>
-                <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
-                    Nombre completo
-                </label>
+            <FormField
+                id="name"
+                name="name"
+                label="Nombre completo"
+                placeholder="Tu nombre"
+                value={values.name}
+                error={errors.name}
+                onChange={(value) => handleChange("name", value)}
+            />
 
-                <Input
-                    id="name"
-                    name="name"
-                    type="text"
-                    placeholder="Tu nombre"
-                    autoComplete="off"
-                    value={values.name}
-                    onChange={(e) => handleChange("name", e.target.value)}
-                    aria-invalid={!!errors.name}
-                    aria-describedby={errors.name ? "name-error" : undefined}
-                    className={`w-full ${errors.name ? "border-red-500 focus:border-red-500" : ""
-                        }`}
+            <FormField
+                id="email"
+                name="email"
+                type="email"
+                label="Correo electrónico"
+                placeholder="correo@ejemplo.com"
+                value={values.email}
+                error={errors.email}
+                onChange={(value) => handleChange("email", value)}
+            />
+
+            <div>
+                <PasswordField
+                    id="password"
+                    name="password"
+                    label="Contraseña"
+                    placeholder="Ingresá tu contraseña"
+                    value={values.password}
+                    error={!values.password ? errors.password : undefined}
+                    describedBy={
+                        values.password
+                            ? "password-requirements"
+                            : undefined
+                    }
+                    onChange={(value) => handleChange("password", value)}
                 />
-
-                {errors.name && (
-                    <p id="name-error" className="mt-1.5 text-sm text-red-400" role="alert">
-                        {errors.name}
-                    </p>
-                )}
-            </div>
-
-            <div>
-                <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-300">
-                    Correo electrónico
-                </label>
-
-                <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="correo@ejemplo.com"
-                    autoComplete="off"
-                    value={values.email}
-                    onChange={(e) => handleChange("email", e.target.value)}
-                    aria-invalid={!!errors.email}
-                    aria-describedby={errors.email ? "email-error" : undefined}
-                    className={`w-full ${errors.email ? "border-red-500 focus:border-red-500" : ""
-                        }`}
-                />
-
-                {errors.email && (
-                    <p id="email-error" className="mt-1.5 text-sm text-red-400" role="alert">
-                        {errors.email}
-                    </p>
-                )}
-            </div>
-
-            <div>
-                <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-300">
-                    Contraseña
-                </label>
-
-                <div className="relative">
-                    <Input
-                        id="password"
-                        name="password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Ingresá tu contraseña"
-                        autoComplete="off"
-                        value={values.password}
-                        onChange={(e) => handleChange("password", e.target.value)}
-                        aria-invalid={!!errors.password}
-                        aria-describedby={
-                            values.password ? "password-requirements" : undefined
-                        }
-                        className={`w-full pr-12 ${errors.password ? "border-red-500 focus:border-red-500" : ""}`}
-                    />
-
-                    <button
-                        type="button"
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-gray-500 transition-colors hover:text-white"
-                    >
-                        {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-                    </button>
-                </div>
 
                 {values.password.length > 0 && (
-                    <PasswordRequirements requirements={passwordRequirements} />
-                )}
-
-                {errors.password && !values.password && (
-                    <p className="mt-1.5 text-sm text-red-400" role="alert">
-                        {errors.password}
-                    </p>
-                )}
-            </div>
-
-            <div>
-                <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-gray-300">
-                    Confirmar contraseña
-                </label>
-
-                <div className="relative">
-                    <Input
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        type={showConfirmPassword ? "text" : "password"}
-                        placeholder="Repetí tu contraseña"
-                        autoComplete="off"
-                        value={values.confirmPassword}
-                        onChange={(e) => handleChange("confirmPassword", e.target.value)}
-                        aria-invalid={!!errors.confirmPassword}
-                        aria-describedby={
-                            errors.confirmPassword
-                                ? "confirm-password-error"
-                                : undefined
-                        }
-                        className={`w-full pr-12 ${errors.confirmPassword
-                            ? "border-red-500 focus:border-red-500"
-                            : ""
-                            }`}
+                    <PasswordRequirements
+                        requirements={passwordRequirements}
                     />
-
-                    <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        aria-label={showConfirmPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-gray-500 transition-colors hover:text-white"
-                    >
-                        {showConfirmPassword ? (
-                            <EyeOff size={19} />
-                        ) : (
-                            <Eye size={19} />
-                        )}
-                    </button>
-                </div>
-
-                {errors.confirmPassword && (
-                    <p id="confirm-password-error" className="mt-1.5 text-sm text-red-400" role="alert">
-                        {errors.confirmPassword}
-                    </p>
                 )}
             </div>
+
+            <PasswordField
+                id="confirmPassword"
+                name="confirmPassword"
+                label="Confirmar contraseña"
+                placeholder="Repetí tu contraseña"
+                value={values.confirmPassword}
+                error={errors.confirmPassword}
+                onChange={(value) =>
+                    handleChange("confirmPassword", value)
+                }
+            />
 
             {submitted && (
                 <div
                     className="flex items-start gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400"
                     role="status"
                 >
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+                    <CheckCircle2
+                        size={18}
+                        className="mt-0.5 shrink-0"
+                    />
 
                     <p>
-                        ¡Perfecto! Todos los datos son válidos. El registro estará
-                        disponible cuando conectemos el backend.
+                        ¡Perfecto! Todos los datos son válidos. El registro
+                        estará disponible cuando conectemos el backend.
                     </p>
                 </div>
             )}
 
-            <Button type="submit" variant="primary" className="w-full py-3 text-base">
+            <Button
+                type="submit"
+                variant="primary"
+                className="w-full py-3 text-base"
+            >
                 Crear cuenta
             </Button>
 
