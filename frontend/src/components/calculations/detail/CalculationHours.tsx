@@ -1,5 +1,4 @@
 import { Clock3 } from "lucide-react";
-
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
 import type { SavedCalculation } from "@/features/calculations/types/calculation";
@@ -15,9 +14,7 @@ function formatMinutes(totalMinutes: number): string {
     return `${hours} h ${minutes.toString().padStart(2, "0")} min`;
 }
 
-export default function CalculationHours({
-    calculation,
-}: CalculationHoursProps) {
+export default function CalculationHours({ calculation }: CalculationHoursProps) {
     const items = [
         {
             label: "Horas normales",

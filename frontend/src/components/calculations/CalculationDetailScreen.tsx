@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useParams } from "next/navigation"
@@ -11,9 +10,7 @@ import { mockCalculations } from "@/features/calculations/data/mockCalculations"
 export default function CalculationDetailScreen() {
     const params = useParams<{ id: string }>()
 
-    const calculation = mockCalculations.find(
-        (item) => item.id === params.id
-    )
+    const calculation = mockCalculations.find(item => item.id === params.id)
 
     return (
         <div className="min-h-screen p-6 lg:p-8">

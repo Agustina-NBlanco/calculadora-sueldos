@@ -4,6 +4,4 @@ export interface ChangePasswordFormValues {
     confirmPassword: string;
 }
 
-export type ChangePasswordFormErrors = Partial<
-    Record<keyof ChangePasswordFormValues, string>
->;
+export type ChangePasswordFormErrors = Partial<Record<keyof ChangePasswordFormValues, string>>;

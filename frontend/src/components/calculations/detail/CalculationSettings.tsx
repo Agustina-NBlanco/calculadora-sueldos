@@ -7,9 +7,7 @@ interface CalculationSettingsProps {
     calculation: SavedCalculation;
 }
 
-export default function CalculationSettings({
-    calculation,
-}: CalculationSettingsProps) {
+export default function CalculationSettings({ calculation }: CalculationSettingsProps) {
     const currency = calculation.currency;
 
     return (

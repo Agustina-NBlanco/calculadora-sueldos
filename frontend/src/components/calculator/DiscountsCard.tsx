@@ -51,16 +51,11 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
     return (
         <div className="rounded-lg border border-white/10 bg-[#080d18] p-3">
             <div className="mb-3 flex items-center justify-between gap-2">
-                <Input
-                    type="text"
-                    value={discount.name}
-                    onChange={(event) =>
-                        onUpdate(
-                            discount.id,
-                            "name",
-                            event.target.value
-                        )
-                    }
+                <Input type="text" value={discount.name} onChange={(event) => onUpdate(
+                    discount.id,
+                    "name",
+                    event.target.value
+                )}
                     className="min-w-0 flex-1 border-transparent bg-transparent px-0 py-1 font-medium focus:border-transparent"
                     placeholder="Nombre del descuento"
                     aria-label="Nombre del descuento"
@@ -120,7 +115,7 @@ function DiscountItem({ discount, onRemove, onUpdate, }: DiscountItemProps) {
                     )}
                 </div>
 
-                <Select value={discount.type} onChange={(event) => onUpdate(
+                <Select value={discount.type} onChange={event => onUpdate(
                     discount.id,
                     "type",
                     event.target.value
@@ -160,8 +155,8 @@ export default function DiscountsCard({
 
             <div
                 className={`min-h-0 pr-1 ${hasManyDiscounts
-                        ? "flex-1 overflow-y-auto [scrollbar-gutter:stable]"
-                        : "overflow-visible"
+                    ? "flex-1 overflow-y-auto [scrollbar-gutter:stable]"
+                    : "overflow-visible"
                     }`}
             >
                 {discounts.length === 0 ? (

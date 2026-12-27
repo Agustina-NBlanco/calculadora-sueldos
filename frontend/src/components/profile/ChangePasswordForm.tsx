@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-    Eye,
-    EyeOff,
-    LockKeyhole,
-    Check,
-    Circle,
-} from "lucide-react";
-
+import { Eye, EyeOff, LockKeyhole, Check, Circle, } from "lucide-react";
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
 import Button from "@/components/ui/Button";
@@ -25,23 +18,12 @@ interface PasswordFieldProps {
     onBlur: () => void;
 }
 
-function PasswordField({
-    id,
-    label,
-    value,
-    error,
-    autoComplete,
-    onChange,
-    onBlur,
-}: PasswordFieldProps) {
+function PasswordField({ id, label, value, error, autoComplete, onChange, onBlur, }: PasswordFieldProps) {
     const [isVisible, setIsVisible] = useState(false);
 
     return (
         <div>
-            <label
-                htmlFor={id}
-                className="mb-2 block text-sm font-medium text-zinc-300"
-            >
+            <label htmlFor={id} className="mb-2 block text-sm font-medium text-zinc-300">
                 {label}
             </label>
 
@@ -51,10 +33,7 @@ function PasswordField({
                     : "border-white/10 focus-within:border-violet-500"
                     }`}
             >
-                <LockKeyhole
-                    size={18}
-                    className="shrink-0 text-zinc-500"
-                />
+                <LockKeyhole size={18} className="shrink-0 text-zinc-500" />
 
                 <input
                     id={id}
@@ -87,10 +66,7 @@ function PasswordField({
             </div>
 
             {error && (
-                <p
-                    id={`${id}-error`}
-                    className="mt-2 text-sm text-red-400"
-                >
+                <p id={`${id}-error`} className="mt-2 text-sm text-red-400">
                     {error}
                 </p>
             )}

@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 
 interface FeatureCardProps {
@@ -9,13 +8,7 @@ interface FeatureCardProps {
     children?: ReactNode;
 }
 
-export default function FeatureCard({
-    icon,
-    title,
-    description,
-    className = "",
-    children,
-}: FeatureCardProps) {
+export default function FeatureCard({ icon, title, description, className = "", children, }: FeatureCardProps) {
     return (
         <article
             className={`group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d1422] p-6 transition-colors hover:border-violet-400/30 ${className}`}
@@ -32,11 +25,7 @@ export default function FeatureCard({
                 {description}
             </p>
 
-            {children && (
-                <div className="mt-6">
-                    {children}
-                </div>
-            )}
+            {children && (<div className="mt-6">{children}</div>)}
         </article>
     );
 }

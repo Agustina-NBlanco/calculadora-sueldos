@@ -1,4 +1,3 @@
-
 import type { SavedCalculation } from "../types/calculation"
 
 export const mockCalculations: SavedCalculation[] = [

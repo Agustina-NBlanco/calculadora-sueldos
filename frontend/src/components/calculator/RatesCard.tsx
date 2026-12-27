@@ -66,9 +66,7 @@ export default function RatesCard({ rates, currency, onRatesChange, }: RatesCard
                             type="text"
                             inputMode="decimal"
                             value={rates.normal}
-                            onChange={(event) =>
-                                updateRate("normal", event.target.value)
-                            }
+                            onChange={(event) => updateRate("normal", event.target.value)}
                             placeholder="0"
                             className={`w-full ${currencyPadding}`}
                             autoComplete="off"

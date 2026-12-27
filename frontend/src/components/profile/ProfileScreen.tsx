@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Mail, UserRound, Pencil, X, Check } from "lucide-react";
-
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
 import Button from "@/components/ui/Button";
@@ -59,7 +58,6 @@ export default function ProfileScreen() {
                     </p>
                 </header>
 
-                {/* Información del usuario */}
                 <Card>
                     <div className="flex flex-col items-center gap-4 py-5 text-center sm:flex-row sm:text-left">
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-violet-600 text-3xl font-semibold text-white">
@@ -78,7 +76,6 @@ export default function ProfileScreen() {
                     </div>
                 </Card>
 
-                {/* Información personal */}
                 <Card>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <CardHeader
@@ -113,10 +110,7 @@ export default function ProfileScreen() {
                                 ? "border-white/10 bg-[#080d18] focus-within:border-violet-500"
                                 : "border-white/5 bg-[#080d18]/60"
                                 }`}>
-                                <UserRound
-                                    size={18}
-                                    className="shrink-0 text-zinc-500"
-                                />
+                                <UserRound size={18} className="shrink-0 text-zinc-500" />
 
                                 <input
                                     id="profile-name"
@@ -185,7 +179,6 @@ export default function ProfileScreen() {
                     )}
                 </Card>
 
-                {/* Seguridad */}
                 <ChangePasswordForm />
             </div>
         </div>

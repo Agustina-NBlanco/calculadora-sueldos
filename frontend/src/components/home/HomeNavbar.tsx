@@ -19,7 +19,6 @@ export default function HomeNavbar() {
         <header className="absolute top-0 left-0 z-50 w-full">
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 sm:py-6 lg:px-8">
 
-                {/* Logo */}
                 <Link
                     href="/"
                     onClick={closeMenu}
@@ -28,7 +27,6 @@ export default function HomeNavbar() {
                     CalculaTu<span className="text-violet-400">Sueldo</span>
                 </Link>
 
-                {/* Desktop navigation */}
                 <div className="hidden items-center gap-6 lg:flex xl:gap-8">
                     {navLinks.map((link) => (
                         <a
@@ -41,7 +39,6 @@ export default function HomeNavbar() {
                     ))}
                 </div>
 
-                {/* Desktop account actions */}
                 <div className="hidden items-center gap-5 lg:flex">
                     <Link
                         href="/login"
@@ -58,7 +55,6 @@ export default function HomeNavbar() {
                     </Link>
                 </div>
 
-                {/* Mobile menu button */}
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -70,7 +66,6 @@ export default function HomeNavbar() {
                 </button>
             </nav>
 
-            {/* Mobile menu */}
             {isMenuOpen && (
                 <div className="absolute top-full right-5 left-5 rounded-2xl border border-white/10 bg-[#0d1422] p-5 shadow-xl shadow-black/30 sm:right-6 sm:left-6 lg:hidden">
                     <div className="flex flex-col gap-5">

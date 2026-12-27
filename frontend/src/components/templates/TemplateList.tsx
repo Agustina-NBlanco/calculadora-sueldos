@@ -31,12 +31,7 @@ export default function TemplateList({ templates, onEdit, onDelete, }: TemplateL
     return (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {templates.map((template) => (
-                <TemplateItem
-                    key={template.id}
-                    template={template}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                />
+                <TemplateItem key={template.id} template={template} onEdit={onEdit} onDelete={onDelete} />
             ))}
         </div>
     )

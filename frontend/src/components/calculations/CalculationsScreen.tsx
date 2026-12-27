@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -40,13 +39,9 @@ export default function CalculationsScreen() {
 
         const matchesSearch = searchableText.includes(searchValue)
 
-        const matchesYear =
-            selectedYear === "all" ||
-            calculation.year.toString() === selectedYear
+        const matchesYear = selectedYear === "all" || calculation.year.toString() === selectedYear
 
-        const matchesCurrency =
-            selectedCurrency === "all" ||
-            calculation.currency === selectedCurrency
+        const matchesCurrency = selectedCurrency === "all" || calculation.currency === selectedCurrency
 
         return matchesSearch && matchesYear && matchesCurrency
     })

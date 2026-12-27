@@ -24,9 +24,7 @@ function formatRate(rate: string, currency: SavedCalculation["currency"]): strin
     return formatMoney(Math.round(value * 100), currency);
 }
 
-export default function CalculationRates({
-    calculation,
-}: CalculationRatesProps) {
+export default function CalculationRates({ calculation }: CalculationRatesProps) {
     const currency = calculation.currency;
 
     const rates = [

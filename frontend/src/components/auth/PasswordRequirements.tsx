@@ -7,11 +7,7 @@ interface PasswordRequirementsProps {
 
 export default function PasswordRequirements({ requirements }: PasswordRequirementsProps) {
     return (
-        <ul
-            id="password-requirements"
-            className="mt-3 space-y-2"
-            aria-label="Requisitos de contraseña"
-        >
+        <ul id="password-requirements" className="mt-3 space-y-2" aria-label="Requisitos de contraseña">
             {requirements.map((requirement) => (
                 <li
                     key={requirement.id}

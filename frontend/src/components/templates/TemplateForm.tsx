@@ -41,11 +41,7 @@ export default function TemplateForm(props: TemplateFormProps) {
     return <TemplateFormContent key={formKey} {...props} />
 }
 
-function TemplateFormContent({
-    initialData,
-    onSubmit,
-    onCancel,
-}: TemplateFormProps) {
+function TemplateFormContent({ initialData, onSubmit, onCancel }: TemplateFormProps) {
     const [form, setForm] = useState<TemplateFormData>(() => {
         if (!initialData) return emptyForm
 

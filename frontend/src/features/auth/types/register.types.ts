@@ -6,13 +6,9 @@ export interface RegisterFormValues {
     confirmPassword: string;
 }
 
-export type RegisterFormErrors = Partial<
-    Record<keyof RegisterFormValues, string>
->;
+export type RegisterFormErrors = Partial<Record<keyof RegisterFormValues, string>>;
 
-export type RegisterFormTouched = Partial<
-    Record<keyof RegisterFormValues, boolean>
->;
+export type RegisterFormTouched = Partial<Record<keyof RegisterFormValues, boolean>>;
 
 export interface PasswordRequirement {
     id: string;

@@ -30,9 +30,7 @@ export default function TemplateRatesFields({ rates, onRateChange }: TemplateRat
                             type="text"
                             inputMode="decimal"
                             value={rates[field.key]}
-                            onChange={(e) =>
-                                onRateChange(field.key, e.target.value)
-                            }
+                            onChange={(e) => onRateChange(field.key, e.target.value)}
                             placeholder="0.00"
                             required
                             className="w-full"

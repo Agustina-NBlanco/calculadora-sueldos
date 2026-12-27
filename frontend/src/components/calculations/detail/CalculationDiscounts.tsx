@@ -1,5 +1,4 @@
 import { Percent } from "lucide-react";
-
 import Card from "@/components/ui/Card";
 import CardHeader from "@/components/ui/CardHeader";
 import type { SavedCalculation } from "@/features/calculations/types/calculation";
@@ -9,9 +8,7 @@ interface CalculationDiscountsProps {
     calculation: SavedCalculation;
 }
 
-export default function CalculationDiscounts({
-    calculation,
-}: CalculationDiscountsProps) {
+export default function CalculationDiscounts({ calculation }: CalculationDiscountsProps) {
     const currency = calculation.currency;
 
     return (
@@ -23,9 +20,7 @@ export default function CalculationDiscounts({
             />
 
             {calculation.discounts.length === 0 ? (
-                <p className="text-sm text-zinc-400">
-                    No se aplicaron descuentos.
-                </p>
+                <p className="text-sm text-zinc-400">No se aplicaron descuentos.</p>
             ) : (
                 <div className="space-y-3">
                     {calculation.discounts.map((discount) => (

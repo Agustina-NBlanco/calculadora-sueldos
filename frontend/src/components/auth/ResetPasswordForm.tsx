@@ -11,18 +11,10 @@ export default function ResetPasswordForm() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-    const {
-        values,
-        errors,
-        isLoading,
-        passwordRequirements,
-        handleChange,
-        handleSubmit,
-    } = useResetPasswordForm();
+    const { values, errors, isLoading, passwordRequirements, handleChange, handleSubmit } = useResetPasswordForm();
 
     return (
         <form className="space-y-5" onSubmit={handleSubmit} autoComplete="off" noValidate>
-            {/* New Password */}
             <div>
                 <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-300">
                     Nueva contraseña
@@ -63,7 +55,6 @@ export default function ResetPasswordForm() {
                 )}
             </div>
 
-            {/* Confirm Password */}
             <div>
                 <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-gray-300">
                     Confirmar nueva contraseña
@@ -101,7 +92,6 @@ export default function ResetPasswordForm() {
                 )}
             </div>
 
-            {/* General error */}
             {errors.general && (
                 <div
                     className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400"
@@ -111,7 +101,6 @@ export default function ResetPasswordForm() {
                 </div>
             )}
 
-            {/* Submit */}
             <Button
                 type="submit"
                 variant="primary"

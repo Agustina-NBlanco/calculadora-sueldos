@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { WorkDay } from "@/types/calculator";
@@ -13,11 +12,7 @@ interface CalendarDayProps {
     weekdayLabel?: string;
     isSelected: boolean;
     selectionMode: SelectionMode;
-    onUpdate: (
-        date: string,
-        field: keyof WorkDay,
-        value: string | boolean
-    ) => void;
+    onUpdate: (date: string, field: keyof WorkDay, value: string | boolean) => void;
     onToggleSelection: (date: string) => void;
 }
 
@@ -41,10 +36,7 @@ export default function CalendarDay({
     const isHoliday = data.isHoliday;
     const isSelectable = selectionMode !== null;
 
-    const handleTimeChange = (
-        field: "hours" | "minutes",
-        value: string
-    ) => {
+    const handleTimeChange = (field: "hours" | "minutes", value: string) => {
         const numericValue = value.replace(/\D/g, "");
 
         if (numericValue === "") {
@@ -79,8 +71,7 @@ export default function CalendarDay({
         onToggleSelection(date);
     };
 
-    const inputClassName = `h-9 min-w-0 flex-1 rounded-md border border-white/10 bg-[#0d1422] px-1 text-center text-sm font-medium text-white outline-none transition placeholder:text-zinc-500 focus:border-violet-500 ${isSelectable ? "pointer-events-none" : ""
-        }`;
+    const inputClassName = `h-9 min-w-0 flex-1 rounded-md border border-white/10 bg-[#0d1422] px-1 text-center text-sm font-medium text-white outline-none transition placeholder:text-zinc-500 focus:border-violet-500 ${isSelectable ? "pointer-events-none" : ""}`;
 
     return (
         <div
@@ -88,28 +79,24 @@ export default function CalendarDay({
             tabIndex={isSelectable ? 0 : undefined}
             onClick={handleDayClick}
             onKeyDown={(e) => {
-                if (
-                    isSelectable &&
-                    (e.key === "Enter" || e.key === " ")
-                ) {
+                if (isSelectable && (e.key === "Enter" || e.key === " ")) {
                     e.preventDefault();
                     handleDayClick();
                 }
             }}
-            aria-label={
-                isSelectable
-                    ? isSelected
-                        ? `Quitar selección del ${date}`
-                        : `Seleccionar ${date}`
-                    : `Día ${date}`
+            aria-label={isSelectable
+                ? isSelected
+                    ? `Quitar selección del ${date}`
+                    : `Seleccionar ${date}`
+                : `Día ${date}`
             }
             className={`min-h-[76px] min-w-0 rounded-xl border p-1.5 transition md:min-h-[100px] lg:p-2 ${isSelected
-                    ? "border-violet-500 bg-violet-500/10"
-                    : isHoliday
-                        ? "border-amber-400/30 bg-amber-400/5"
-                        : isSunday
-                            ? "border-violet-500/20 bg-violet-500/5"
-                            : "border-white/10 bg-[#080d18]"
+                ? "border-violet-500 bg-violet-500/10"
+                : isHoliday
+                    ? "border-amber-400/30 bg-amber-400/5"
+                    : isSunday
+                        ? "border-violet-500/20 bg-violet-500/5"
+                        : "border-white/10 bg-[#080d18]"
                 } ${isSelectable
                     ? "cursor-pointer hover:border-violet-500/50"
                     : ""
@@ -124,33 +111,29 @@ export default function CalendarDay({
 
                 <span
                     className={`text-sm font-semibold ${isSelected
-                            ? "text-violet-300"
-                            : isHoliday
-                                ? "text-amber-300"
-                                : isSunday
-                                    ? "text-violet-300"
-                                    : "text-zinc-400"
+                        ? "text-violet-300"
+                        : isHoliday
+                            ? "text-amber-300"
+                            : isSunday
+                                ? "text-violet-300"
+                                : "text-zinc-400"
                         }`}
                 >
                     {dayNumber}
                 </span>
             </div>
 
-            <div
-                className="flex min-w-0 items-center gap-0.5 lg:gap-1"
-                onClick={(e) => {
-                    if (!isSelectable) {
-                        e.stopPropagation();
-                    }
-                }}
+            <div className="flex min-w-0 items-center gap-0.5 lg:gap-1" onClick={(e) => {
+                if (!isSelectable) {
+                    e.stopPropagation();
+                }
+            }}
             >
                 <input
                     type="text"
                     inputMode="numeric"
                     value={data.hours}
-                    onChange={(e) =>
-                        handleTimeChange("hours", e.target.value)
-                    }
+                    onChange={(e) => handleTimeChange("hours", e.target.value)}
                     placeholder="00"
                     className={inputClassName}
                     aria-label={`Horas trabajadas el ${date}`}
@@ -162,9 +145,7 @@ export default function CalendarDay({
                     type="text"
                     inputMode="numeric"
                     value={data.minutes}
-                    onChange={(e) =>
-                        handleTimeChange("minutes", e.target.value)
-                    }
+                    onChange={(e) => handleTimeChange("minutes", e.target.value)}
                     placeholder="00"
                     className={inputClassName}
                     aria-label={`Minutos trabajados el ${date}`}

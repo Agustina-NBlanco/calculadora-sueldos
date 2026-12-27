@@ -7,12 +7,7 @@ interface CalculatorHeaderProps {
     onNextMonth: () => void;
 }
 
-export default function CalculatorHeader({
-    month,
-    year,
-    onPreviousMonth,
-    onNextMonth,
-}: CalculatorHeaderProps) {
+export default function CalculatorHeader({ month, year, onPreviousMonth, onNextMonth, }: CalculatorHeaderProps) {
     return (
 
         <header className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-6">

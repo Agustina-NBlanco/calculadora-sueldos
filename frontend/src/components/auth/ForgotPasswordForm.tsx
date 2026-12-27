@@ -6,17 +6,10 @@ import Input from "@/components/ui/Input";
 import useForgotPasswordForm from "@/features/auth/hooks/useForgotPasswordForm";
 
 export default function ForgotPasswordForm() {
-    const {
-        values,
-        errors,
-        isLoading,
-        handleChange,
-        handleSubmit,
-    } = useForgotPasswordForm();
+    const { values, errors, isLoading, handleChange, handleSubmit } = useForgotPasswordForm();
 
     return (
         <form className="space-y-5" onSubmit={handleSubmit} autoComplete="off" noValidate>
-            {/* Email */}
             <div>
                 <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-300">
                     Correo electrónico
@@ -43,7 +36,6 @@ export default function ForgotPasswordForm() {
                 )}
             </div>
 
-            {/* General error */}
             {errors.general && (
                 <div
                     className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400"
@@ -53,7 +45,6 @@ export default function ForgotPasswordForm() {
                 </div>
             )}
 
-            {/* Submit */}
             <Button
                 type="submit"
                 variant="primary"

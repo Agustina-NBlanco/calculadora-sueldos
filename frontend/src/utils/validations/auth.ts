@@ -1,11 +1,6 @@
 
-import type {
-    RegisterFormValues,
-    RegisterFormErrors,
-    PasswordRequirement,
-} from "@/features/auth/types/register.types";
+import type { RegisterFormValues, RegisterFormErrors, PasswordRequirement, } from "@/features/auth/types/register.types";
 
-// Validar nombre
 export function validateName(name: string): string | undefined {
     const value = name.trim();
 
@@ -13,7 +8,6 @@ export function validateName(name: string): string | undefined {
         return "El nombre es obligatorio.";
     }
 
-    // Permitir letras Unicode, espacios, guiones y apóstrofes.
     if (!/^[\p{L}\s'-]+$/u.test(value)) {
         return "El nombre solo puede contener letras.";
     }
@@ -27,7 +21,6 @@ export function validateName(name: string): string | undefined {
     return undefined;
 }
 
-// Validar correo electrónico
 export function validateEmail(email: string): string | undefined {
     const value = email.trim();
 
@@ -44,7 +37,6 @@ export function validateEmail(email: string): string | undefined {
     return undefined;
 }
 
-// Obtener requisitos de contraseña
 export function getPasswordRequirements(
     password: string
 ): PasswordRequirement[] {
@@ -77,7 +69,6 @@ export function getPasswordRequirements(
     ];
 }
 
-// Validar contraseña
 export function validatePassword(password: string): string | undefined {
     if (!password) {
         return "La contraseña es obligatoria.";
@@ -92,7 +83,6 @@ export function validatePassword(password: string): string | undefined {
     return undefined;
 }
 
-// Validar confirmación de contraseña
 export function validateConfirmPassword(
     password: string,
     confirmPassword: string
@@ -108,7 +98,6 @@ export function validateConfirmPassword(
     return undefined;
 }
 
-// Validar formulario completo
 export function validateRegisterForm(
     values: RegisterFormValues
 ): RegisterFormErrors {

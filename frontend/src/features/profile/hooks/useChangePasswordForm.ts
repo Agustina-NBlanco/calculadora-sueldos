@@ -22,10 +22,7 @@ export default function useChangePasswordForm() {
     const [submitted, setSubmitted] = useState(false);
     const [success, setSuccess] = useState(false);
 
-    const validateField = (
-        field: keyof ChangePasswordFormValues,
-        currentValues: ChangePasswordFormValues
-    ): string | undefined => {
+    const validateField = (field: keyof ChangePasswordFormValues, currentValues: ChangePasswordFormValues): string | undefined => {
         switch (field) {
             case "currentPassword":
                 if (!currentValues.currentPassword) {
@@ -58,10 +55,7 @@ export default function useChangePasswordForm() {
         }
     };
 
-    const updateField = (
-        field: keyof ChangePasswordFormValues,
-        value: string
-    ) => {
+    const updateField = (field: keyof ChangePasswordFormValues, value: string) => {
         const updatedValues = {
             ...values,
             [field]: value,
@@ -158,7 +152,6 @@ export default function useChangePasswordForm() {
             return;
         }
 
-        // Simulación frontend: todavía no se modifica ninguna contraseña.
         setSuccess(true);
         setValues(initialValues);
         setErrors({});

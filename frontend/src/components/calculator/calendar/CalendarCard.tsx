@@ -45,7 +45,6 @@ export default function CalendarCard({ period, dailyHours, workDays, onWorkDaysC
                 description="Registrá las horas y minutos trabajados cada día."
             />
 
-            {/* Acciones: arriba en mobile, abajo en desktop */}
             <div className="order-2 mt-4 md:order-4">
                 <CalendarActions
                     selectionMode={selectionMode}
@@ -61,12 +60,10 @@ export default function CalendarCard({ period, dailyHours, workDays, onWorkDaysC
                 />
             </div>
 
-            {/* Leyenda */}
             <div className="order-3 mt-4 md:order-2">
                 <CalendarLegend />
             </div>
 
-            {/* Calendario */}
             <div className="order-4 md:order-3">
                 <CalendarGrid
                     weeks={weeks}

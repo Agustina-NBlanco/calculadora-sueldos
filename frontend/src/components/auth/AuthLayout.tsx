@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -8,24 +7,16 @@ interface AuthLayoutProps {
     description: string;
 }
 
-export default function AuthLayout({
-    children,
-    title,
-    description,
-}: AuthLayoutProps) {
+export default function AuthLayout({ children, title, description }: AuthLayoutProps) {
     return (
         <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-12">
-            {/* Background decoration */}
             <div className="pointer-events-none absolute inset-0">
                 <div className="absolute -top-40 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-violet-600/10 blur-[130px] md:hidden lg:block" />
                 <div className="absolute top-1/2 left-1/2 h-[300px] w-[500px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[120px] md:hidden lg:block" />            </div>
 
             <div className="relative z-10 w-full max-w-md">
                 <div className="mb-8 text-center">
-                    <Link
-                        href="/"
-                        className="text-2xl font-bold tracking-tight text-white"
-                    >
+                    <Link href="/" className="text-2xl font-bold tracking-tight text-white">
                         CalculaTu<span className="text-violet-400">Sueldo</span>
                     </Link>
 

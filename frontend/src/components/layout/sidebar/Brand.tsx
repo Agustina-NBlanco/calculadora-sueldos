@@ -9,13 +9,9 @@ export default function Brand() {
             </div>
 
             <div>
-                <h1 className="text-lg font-semibold text-white">
-                    CalculaTuSueldo
-                </h1>
+                <h1 className="text-lg font-semibold text-white">CalculaTuSueldo</h1>
 
-                <p className="text-sm text-zinc-400">
-                    Tu trabajo, tu cálculo.
-                </p>
+                <p className="text-sm text-zinc-400">Tu trabajo, tu cálculo.</p>
             </div>
         </Link>
     );

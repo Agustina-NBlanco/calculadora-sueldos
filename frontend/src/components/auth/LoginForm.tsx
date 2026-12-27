@@ -10,17 +10,10 @@ import useLoginForm from "@/features/auth/hooks/useLoginForm";
 export default function LoginForm() {
     const [showPassword, setShowPassword] = useState(false);
 
-    const {
-        values,
-        errors,
-        isLoading,
-        handleChange,
-        handleSubmit,
-    } = useLoginForm();
+    const { values, errors, isLoading, handleChange, handleSubmit } = useLoginForm();
 
     return (
         <form className="space-y-5" onSubmit={handleSubmit} autoComplete="off" noValidate>
-            {/* Email */}
             <div>
                 <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-300">
                     Correo electrónico
@@ -51,13 +44,9 @@ export default function LoginForm() {
                 )}
             </div>
 
-            {/* Password */}
             <div>
                 <div className="mb-2 flex items-center justify-between gap-2">
-                    <label
-                        htmlFor="password"
-                        className="block text-sm font-medium text-gray-300"
-                    >
+                    <label htmlFor="password" className="block text-sm font-medium text-gray-300">
                         Contraseña
                     </label>
 
@@ -95,17 +84,12 @@ export default function LoginForm() {
                 </div>
 
                 {errors.password && (
-                    <p
-                        id="password-error"
-                        className="mt-1.5 text-sm text-red-400"
-                        role="alert"
-                    >
+                    <p id="password-error" className="mt-1.5 text-sm text-red-400" role="alert">
                         {errors.password}
                     </p>
                 )}
             </div>
 
-            {/* General error */}
             {errors.general && (
                 <div
                     className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400"
@@ -115,7 +99,6 @@ export default function LoginForm() {
                 </div>
             )}
 
-            {/* Submit */}
             <Button
                 type="submit"
                 variant="primary"

@@ -1,11 +1,4 @@
-
-import {
-    CalendarDays,
-    Wallet,
-    Percent,
-    Bookmark,
-} from "lucide-react";
-
+import { CalendarDays, Wallet, Percent, Bookmark, } from "lucide-react";
 import FeatureCard from "./FeatureCard";
 
 export default function FeaturesSection() {

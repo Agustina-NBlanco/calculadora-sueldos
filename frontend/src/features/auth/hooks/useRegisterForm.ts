@@ -1,21 +1,7 @@
-
 import { useState } from "react";
 import type { SubmitEvent } from "react";
-
-import type {
-    RegisterFormValues,
-    RegisterFormErrors,
-    RegisterFormTouched,
-} from "@/features/auth/types/register.types";
-
-import {
-    validateName,
-    validateEmail,
-    validatePassword,
-    validateConfirmPassword,
-    validateRegisterForm,
-    getPasswordRequirements,
-} from "@/utils/validations/auth";
+import type { RegisterFormValues, RegisterFormErrors, RegisterFormTouched, } from "@/features/auth/types/register.types";
+import { validateName, validateEmail, validatePassword, validateConfirmPassword, validateRegisterForm, getPasswordRequirements, } from "@/utils/validations/auth";
 
 const initialValues: RegisterFormValues = {
     name: "",
@@ -71,7 +57,6 @@ export default function useRegisterForm() {
         setSubmitted(false);
     };
 
-    // Validar todos los campos al enviar.
     const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
 

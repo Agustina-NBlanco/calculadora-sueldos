@@ -55,16 +55,9 @@ export default function CalculatorScreen() {
                     onNextMonth={goToNextMonth}
                 />
                 <section className="grid gap-4 xl:grid-cols-[1fr_2fr_1fr]">
-                    <TemplateCard
-                        templates={templates}
-                        onSelect={handleTemplateSelect}
-                    />
+                    <TemplateCard templates={templates} onSelect={handleTemplateSelect} />
 
-                    <RatesCard
-                        rates={rates}
-                        currency={currency}
-                        onRatesChange={setRates}
-                    />
+                    <RatesCard rates={rates} currency={currency} onRatesChange={setRates} />
 
                     <WorkConfigCard
                         dailyHours={dailyHours}
@@ -102,10 +95,7 @@ export default function CalculatorScreen() {
                             onWorkDaysChange={setWorkDays}
                         />
 
-                        <HoursSummary
-                            workDays={workDays}
-                            period={period}
-                        />
+                        <HoursSummary workDays={workDays} period={period} />
                     </div>
 
                     <div className="flex min-w-0 flex-col gap-4">

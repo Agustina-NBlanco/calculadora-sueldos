@@ -3,39 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, CheckCircle2 } from "lucide-react";
-
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
-
 import useRegisterForm from "@/features/auth/hooks/useRegisterForm";
 
 export default function RegisterForm() {
-    const {
-        values,
-        errors,
-        submitted,
-        passwordRequirements,
-        handleChange,
-        handleSubmit,
-    } = useRegisterForm();
+    const { values, errors, submitted, passwordRequirements, handleChange, handleSubmit } = useRegisterForm();
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     return (
-        <form
-            className="space-y-5"
-            onSubmit={handleSubmit}
-            autoComplete="off"
-            noValidate
-        >
-            {/* Nombre */}
+        <form className="space-y-5" onSubmit={handleSubmit} autoComplete="off" noValidate>
             <div>
-                <label
-                    htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-gray-300"
-                >
+                <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-300">
                     Nombre completo
                 </label>
 
@@ -54,22 +36,14 @@ export default function RegisterForm() {
                 />
 
                 {errors.name && (
-                    <p
-                        id="name-error"
-                        className="mt-1.5 text-sm text-red-400"
-                        role="alert"
-                    >
+                    <p id="name-error" className="mt-1.5 text-sm text-red-400" role="alert">
                         {errors.name}
                     </p>
                 )}
             </div>
 
-            {/* Correo electrónico */}
             <div>
-                <label
-                    htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-gray-300"
-                >
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-300">
                     Correo electrónico
                 </label>
 
@@ -88,22 +62,14 @@ export default function RegisterForm() {
                 />
 
                 {errors.email && (
-                    <p
-                        id="email-error"
-                        className="mt-1.5 text-sm text-red-400"
-                        role="alert"
-                    >
+                    <p id="email-error" className="mt-1.5 text-sm text-red-400" role="alert">
                         {errors.email}
                     </p>
                 )}
             </div>
 
-            {/* Contraseña */}
             <div>
-                <label
-                    htmlFor="password"
-                    className="mb-2 block text-sm font-medium text-gray-300"
-                >
+                <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-300">
                     Contraseña
                 </label>
 
@@ -120,29 +86,21 @@ export default function RegisterForm() {
                         aria-describedby={
                             values.password ? "password-requirements" : undefined
                         }
-                        className={`w-full pr-12 ${errors.password
-                                ? "border-red-500 focus:border-red-500"
-                                : ""
-                            }`}
+                        className={`w-full pr-12 ${errors.password ? "border-red-500 focus:border-red-500" : ""}`}
                     />
 
                     <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={
-                            showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-                        }
+                        aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                         className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-gray-500 transition-colors hover:text-white"
                     >
                         {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                     </button>
                 </div>
 
-                {/* Requisitos dinámicos */}
                 {values.password.length > 0 && (
-                    <PasswordRequirements
-                        requirements={passwordRequirements}
-                    />
+                    <PasswordRequirements requirements={passwordRequirements} />
                 )}
 
                 {errors.password && !values.password && (
@@ -152,12 +110,8 @@ export default function RegisterForm() {
                 )}
             </div>
 
-            {/* Confirmar contraseña */}
             <div>
-                <label
-                    htmlFor="confirmPassword"
-                    className="mb-2 block text-sm font-medium text-gray-300"
-                >
+                <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-gray-300">
                     Confirmar contraseña
                 </label>
 
@@ -169,9 +123,7 @@ export default function RegisterForm() {
                         placeholder="Repetí tu contraseña"
                         autoComplete="off"
                         value={values.confirmPassword}
-                        onChange={(e) =>
-                            handleChange("confirmPassword", e.target.value)
-                        }
+                        onChange={(e) => handleChange("confirmPassword", e.target.value)}
                         aria-invalid={!!errors.confirmPassword}
                         aria-describedby={
                             errors.confirmPassword
@@ -179,19 +131,15 @@ export default function RegisterForm() {
                                 : undefined
                         }
                         className={`w-full pr-12 ${errors.confirmPassword
-                                ? "border-red-500 focus:border-red-500"
-                                : ""
+                            ? "border-red-500 focus:border-red-500"
+                            : ""
                             }`}
                     />
 
                     <button
                         type="button"
                         onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        aria-label={
-                            showConfirmPassword
-                                ? "Ocultar contraseña"
-                                : "Mostrar contraseña"
-                        }
+                        aria-label={showConfirmPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                         className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-gray-500 transition-colors hover:text-white"
                     >
                         {showConfirmPassword ? (
@@ -203,17 +151,12 @@ export default function RegisterForm() {
                 </div>
 
                 {errors.confirmPassword && (
-                    <p
-                        id="confirm-password-error"
-                        className="mt-1.5 text-sm text-red-400"
-                        role="alert"
-                    >
+                    <p id="confirm-password-error" className="mt-1.5 text-sm text-red-400" role="alert">
                         {errors.confirmPassword}
                     </p>
                 )}
             </div>
 
-            {/* Confirmación visual */}
             {submitted && (
                 <div
                     className="flex items-start gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-400"
@@ -228,11 +171,7 @@ export default function RegisterForm() {
                 </div>
             )}
 
-            <Button
-                type="submit"
-                variant="primary"
-                className="w-full py-3 text-base"
-            >
+            <Button type="submit" variant="primary" className="w-full py-3 text-base">
                 Crear cuenta
             </Button>
 
